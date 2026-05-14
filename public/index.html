@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Management</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="login-panel" id="loginPanel">
+        <div>
+          <p class="eyebrow">Task Management</p>
+          <h1>Organize tarefas, prioridades e responsaveis.</h1>
+          <p class="muted">Entre com o usuario de teste para abrir o painel de tarefas conectado a API.</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+          <label>
+            Email
+            <input id="email" type="email" value="admin@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            Senha
+            <input id="password" type="password" value="Admin@123" autocomplete="current-password" required />
+          </label>
+          <button type="submit">Entrar</button>
+          <p class="feedback" id="loginFeedback"></p>
+        </form>
+      </section>
+
+      <section class="app-view is-hidden" id="appView">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1>Minhas tarefas</h1>
+          </div>
+          <div class="user-box">
+            <span id="userLabel"></span>
+            <button class="secondary" id="logoutButton" type="button">Sair</button>
+          </div>
+        </header>
+
+        <section class="composer">
+          <form id="taskForm">
+            <input id="taskTitle" type="text" placeholder="Nova tarefa" minlength="3" required />
+            <select id="taskPriority">
+              <option value="low">Baixa</option>
+              <option value="medium" selected>Media</option>
+              <option value="high">Alta</option>
+              <option value="urgent">Urgente</option>
+            </select>
+            <input id="taskDueDate" type="date" />
+            <button type="submit">Adicionar</button>
+          </form>
+          <p class="feedback" id="taskFeedback"></p>
+        </section>
+
+        <section class="metrics">
+          <article>
+            <strong id="totalTasks">0</strong>
+            <span>Total</span>
+          </article>
+          <article>
+            <strong id="openTasks">0</strong>
+            <span>Em aberto</span>
+          </article>
+          <article>
+            <strong id="doneTasks">0</strong>
+            <span>Concluidas</span>
+          </article>
+        </section>
+
+        <section class="board" id="taskBoard" aria-live="polite"></section>
+      </section>
+    </main>
+  </body>
+</html>
